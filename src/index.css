@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* ===== Design Tokens (Tailwind v4 theme) ===== */
+@theme {
+  --color-bg: #F6F6F7;
+  --color-card: #FFFFFF;
+  --color-text-primary: #111111;
+  --color-text-secondary: #6B6B6B;
+  --color-divider: #E8E8EA;
+  --color-accent: #111111;
+  --color-discount: #FF3B30;
+  --color-old-price: #9B9B9B;
+  --color-star: #FFB800;
+
+  --radius-card: 18px;
+  --radius-image: 20px;
+  --radius-button: 14px;
+
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.04);
+
+  --font-sans: 'Inter', -apple-system, 'SF Pro Display', system-ui, sans-serif;
+}
+
+/* ===== Global Styles ===== */
+@layer base {
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    /* Telegram safe area support */
+    --tg-safe-top: env(safe-area-inset-top, 0px);
+    --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: #111;
+    line-height: 1.4;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent pull-to-refresh in Telegram */
+  body {
+    overscroll-behavior: none;
+    touch-action: pan-y;
+  }
+
+  /* Fix input zoom on iOS */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* ===== Utility Classes ===== */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
